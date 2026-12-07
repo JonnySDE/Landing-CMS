@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JonyTech · Escribe, publica y mide tu blog</title>
+<meta name="description" content="JonyTech es un CMS propio para blogs: escribe en Markdown, elige una plantilla, publica con un botón y mide las lecturas sin cookies.">
+<meta name="theme-color" content="#0B0F17">
+<meta property="og:title" content="JonyTech · Escribe, publica y mide tu blog">
+<meta property="og:description" content="Un CMS propio con panel, tres APIs y un blog estático. Sin WordPress, sin plugins, sin cookies.">
+<meta property="og:image" content="img/dashboard.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0A0A'/%3E%3Ctext x='32' y='41' font-family='monospace' font-size='26' font-weight='700' fill='white' text-anchor='middle'%3E%26lt;/%26gt;%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Newsreader:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="#inicio" aria-label="JonyTech, inicio">
+      <span class="brand__logo">&lt;/&gt;</span>
+      <span class="brand__txt"><b>JonyTech</b><small>CMS Blog</small></span>
+    </a>
+    <nav class="nav__links" id="navLinks" aria-label="Principal">
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#funciones">Funciones</a>
+      <a href="#arquitectura">Arquitectura</a>
+      <a href="#servicios">Servicios</a>
+      <a class="btn btn--sm btn--light" href="https://jonytech-panel.vercel.app" target="_blank" rel="noopener">Abrir el panel</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="inicio">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__bg" aria-hidden="true"><i class="orb orb--a"></i><i class="orb orb--b"></i><i class="grid"></i></div>
+    <div class="wrap hero__in">
+      <div class="hero__copy">
+        <span class="pill reveal"><i class="dot"></i> Proyecto desplegado y funcionando</span>
+        <h1 class="reveal" style="--d:.08s">Escribe, publica y mide tu blog, <span class="grad">sin complicarte.</span></h1>
+        <p class="lead reveal" style="--d:.16s">JonyTech es un CMS propio: un panel claro para escribir en Markdown, plantillas listas y un botón que publica tu blog como sitio estático, rápido y sin plugins. Además, te dice qué entradas se leen más, sin usar cookies.</p>
+        <div class="hero__cta reveal" style="--d:.24s">
+          <a class="btn btn--primary" href="https://jonytech-panel.vercel.app" target="_blank" rel="noopener">Abrir la consola <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn--ghost" href="https://jonablog-blog.vercel.app" target="_blank" rel="noopener">Ver el blog en vivo</a>
+        </div>
+        <ul class="hero__facts reveal" style="--d:.32s">
+          <li><b>7</b> módulos en el panel</li>
+          <li><b>3</b> APIs independientes</li>
+          <li><b>0</b> cookies de rastreo</li>
+        </ul>
+      </div>
+      <div class="hero__shot reveal" style="--d:.2s">
+        <div class="tilt" id="tilt">
+          <div class="browser">
+            <div class="browser__bar"><i></i><i></i><i></i><span>jonytech-panel.vercel.app</span></div>
+            <img src="img/dashboard.webp" alt="Dashboard de JonyTech con entradas publicadas, borradores, lecturas y gráfica de 7 días" width="1600" height="1000" fetchpriority="high">
+          </div>
+          <div class="chip chip--a"><i class="dot dot--ok"></i> Publicado</div>
+          <div class="chip chip--b"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg> 248 lecturas</div>
+          <div class="chip chip--c">Markdown + vista previa</div>
+        </div>
+      </div>
+    </div>
+    <a class="scroll" href="#como-funciona" aria-label="Bajar"><span></span></a>
+  </section>
+
+  <!-- NÚMEROS -->
+  <section class="stats">
+    <div class="wrap stats__in">
+      <div class="stat reveal"><b data-count="7">0</b><span>módulos en un solo panel</span></div>
+      <div class="stat reveal" style="--d:.08s"><b data-count="2">0</b><span>bases de datos, una por servicio</span></div>
+      <div class="stat reveal" style="--d:.16s"><b data-count="12" data-suffix=" h">0</b><span>de sesión segura con token JWT</span></div>
+    </div>
+  </section>
+
+  <!-- CÓMO FUNCIONA -->
+  <section class="sec" id="como-funciona">
+    <div class="wrap">
+      <header class="sec__head reveal">
+        <span class="eyebrow">Cómo funciona</span>
+        <h2>De la idea a tu blog publicado, en cuatro pasos</h2>
+        <p>Todo ocurre dentro de un mismo panel. Tú escribes; el sistema se encarga del resto.</p>
+      </header>
+      <ol class="steps">
+        <li class="step reveal"><span class="step__n">1</span><h3>Escribe</h3><p>Redacta en Markdown y mira la vista previa al instante. Tu entrada se guarda con un clic.</p></li>
+        <li class="step reveal" style="--d:.1s"><span class="step__n">2</span><h3>Organiza</h3><p>Asigna categorías y etiquetas, sube imágenes y elige la plantilla que le da su estilo al blog.</p></li>
+        <li class="step reveal" style="--d:.2s"><span class="step__n">3</span><h3>Publica</h3><p>Presiona <em>Publicar blog</em>. El generador construye el sitio y lo deja en línea en segundos.</p></li>
+        <li class="step reveal" style="--d:.3s"><span class="step__n">4</span><h3>Mide</h3><p>El dashboard muestra las lecturas por entrada y por día, sin cookies ni datos personales.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- FUNCIONES -->
+  <section class="sec sec--soft" id="funciones">
+    <div class="wrap">
+      <header class="sec__head reveal">
+        <span class="eyebrow">Funciones</span>
+        <h2>Un panel pensado para escribir, no para configurar</h2>
+        <p>Cada módulo resuelve una tarea. Conócelos con capturas reales del producto.</p>
+      </header>
+      <div class="showcase reveal">
+        <div class="tabs" role="tablist" aria-label="Módulos del panel" id="tabs">
+          <button role="tab" aria-selected="true" data-i="0">Dashboard</button>
+          <button role="tab" aria-selected="false" data-i="1">Editor (MD)</button>
+          <button role="tab" aria-selected="false" data-i="2">Plantillas</button>
+          <button role="tab" aria-selected="false" data-i="3">Estilos por niveles</button>
+          <button role="tab" aria-selected="false" data-i="4">Categorías y etiquetas</button>
+          <button role="tab" aria-selected="false" data-i="5">Páginas</button>
+          <button role="tab" aria-selected="false" data-i="6">Medios</button>
+          <button role="tab" aria-selected="false" data-i="7">Publicar blog</button>
+        </div>
+        <div class="showcase__body">
+          <div class="showcase__text" id="tabText" aria-live="polite"></div>
+          <div class="showcase__img">
+            <div class="browser browser--lg">
+              <div class="browser__bar"><i></i><i></i><i></i><span id="tabUrl">jonytech-panel.vercel.app</span></div>
+              <div class="stack" id="stack">
+                <img src="img/dashboard.webp" alt="Módulo Dashboard" width="1600" height="1000" class="on" loading="lazy">
+                <img src="img/editor.webp" alt="Módulo Editor Markdown con vista previa" width="1600" height="1000" loading="lazy">
+                <img src="img/plantillas.webp" alt="Galería de plantillas" width="1600" height="1000" loading="lazy">
+                <img src="img/estilos.webp" alt="Editor de estilos por niveles" width="1600" height="1000" loading="lazy">
+                <img src="img/taxonomia.webp" alt="Categorías y etiquetas" width="1600" height="1000" loading="lazy">
+                <img src="img/paginas.webp" alt="Gestión de páginas" width="1600" height="1000" loading="lazy">
+                <img src="img/medios.webp" alt="Biblioteca de medios" width="1600" height="1000" loading="lazy">
+                <img src="img/publicar.webp" alt="Módulo Publicar blog" width="1600" height="1000" loading="lazy">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFICIOS -->
+  <section class="sec">
+    <div class="wrap">
+      <header class="sec__head reveal">
+        <span class="eyebrow">Por qué JonyTech</span>
+        <h2>Menos mantenimiento, más escritura</h2>
+      </header>
+      <div class="cards">
+        <article class="card spot reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M13 2 3 14h8l-1 8 10-12h-8z"/></svg></div><h3>Un blog muy rápido</h3><p>Tu blog es un sitio estático: no consulta una base de datos cuando alguien lo visita.</p></article>
+        <article class="card spot reveal" style="--d:.08s"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2 4 6v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Seguro por diseño</h3><p>Sesión con token JWT temporal y tokens distintos para cada comunicación entre servicios.</p></article>
+        <article class="card spot reveal" style="--d:.16s"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div><h3>Métricas que respetan</h3><p>Solo se guarda la ruta visitada. Sin cookies, sin perfiles, sin datos personales.</p></article>
+        <article class="card spot reveal" style="--d:.24s"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="6" rx="1.5"/><rect x="3" y="13" width="18" height="8" rx="1.5"/></svg></div><h3>Código ordenado</h3><p>La API del CMS se organiza en capas: controller, service, repository y model.</p></article>
+        <article class="card spot reveal" style="--d:.32s"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div><h3>Markdown con vista previa</h3><p>Escribe con teclas, no con arrastres. Ves cómo quedará mientras redactas.</p></article>
+        <article class="card spot reveal" style="--d:.4s"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></div><h3>Sin plugins que mantener</h3><p>Todo viene incluido. No hay extensiones que actualizar ni que se rompan.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARQUITECTURA -->
+  <section class="sec sec--dark" id="arquitectura">
+    <div class="wrap">
+      <header class="sec__head sec__head--dark reveal">
+        <span class="eyebrow eyebrow--dark">Arquitectura</span>
+        <h2>Cuatro piezas, cada una con una sola responsabilidad</h2>
+        <p>Mira cómo viaja tu contenido desde que lo escribes hasta que lo lee un visitante.</p>
+      </header>
+      <div class="flow reveal">
+        <div class="node"><span class="node__t">Panel JonyTech</span><span class="node__s">React + Vite</span><p>Donde escribes, organizas y publicas.</p></div>
+        <div class="link" aria-hidden="true"><span>JWT</span><i></i></div>
+        <div class="node node--hl"><span class="node__t">API del CMS</span><span class="node__s">FastAPI + PostgreSQL</span><p>Guarda el contenido y maneja la sesión.</p></div>
+        <div class="link" aria-hidden="true"><span>Publicar</span><i></i></div>
+        <div class="node"><span class="node__t">Generador</span><span class="node__s">Astro</span><p>Construye las páginas estáticas del blog.</p></div>
+        <div class="link" aria-hidden="true"><span>Sitio listo</span><i></i></div>
+        <div class="node"><span class="node__t">Blog JonaBlog</span><span class="node__s">Sitio estático</span><p>Lo que ven tus lectores.</p></div>
+      </div>
+      <div class="metrics reveal">
+        <div class="metrics__line" aria-hidden="true"><i></i></div>
+        <div class="node node--wide"><span class="node__t">API de Métricas</span><span class="node__s">FastAPI + PostgreSQL propio</span><p>Cada visita envía solo la ruta leída. El CMS consulta las cifras y las muestra en tu dashboard.</p></div>
+      </div>
+      <p class="flow__note reveal">Todo el sistema usa <b>dos bases de datos</b> en Neon: una para el contenido y otra para las métricas.</p>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section class="sec" id="servicios">
+    <div class="wrap">
+      <header class="sec__head reveal">
+        <span class="eyebrow">Servicios desplegados</span>
+        <h2>Todo en línea y funcionando</h2>
+        <p>Accede directamente a cada servicio y consulta su documentación.</p>
+      </header>
+      <div class="svc">
+        <article class="svc__card spot reveal">
+          <div class="svc__top"><span class="tag">Interfaz</span></div>
+          <h3>Consola de administración</h3>
+          <p>El panel JonyTech: escribe entradas, administra el contenido y publica el blog.</p>
+          <div class="svc__foot">
+            <code class="svc__base">jonytech-panel.vercel.app</code>
+            <div class="svc__act"><a class="btn btn--primary btn--sm" href="https://jonytech-panel.vercel.app" target="_blank" rel="noopener">Abrir consola <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+          </div>
+        </article>
+        <article class="svc__card spot reveal" style="--d:.08s">
+          <div class="svc__top"><span class="tag">API REST</span></div>
+          <h3>API del CMS</h3>
+          <p>Administración del contenido con sesión JWT y lectura pública protegida con token.</p>
+          <div class="svc__foot">
+            <code class="svc__base">jonablog-cms-api.vercel.app</code>
+            <div class="svc__act"><a class="btn btn--primary btn--sm" href="https://jonablog-cms-api.vercel.app/docs" target="_blank" rel="noopener">Documentación <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn--outline btn--sm" href="https://jonablog-cms-api.vercel.app/cms/v1/health" target="_blank" rel="noopener">Health</a></div>
+          </div>
+        </article>
+        <article class="svc__card spot reveal" style="--d:.16s">
+          <div class="svc__top"><span class="tag">API REST</span></div>
+          <h3>API de Métricas</h3>
+          <p>Recibe las visitas de los sitios estáticos y entrega las lecturas por entrada y por día.</p>
+          <div class="svc__foot">
+            <code class="svc__base">jonablog-metrics-api.vercel.app</code>
+            <div class="svc__act"><a class="btn btn--primary btn--sm" href="https://jonablog-metrics-api.vercel.app/docs" target="_blank" rel="noopener">Documentación <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn--outline btn--sm" href="https://jonablog-metrics-api.vercel.app/metrics/v1/health" target="_blank" rel="noopener">Health</a></div>
+          </div>
+        </article>
+        <article class="svc__card spot reveal">
+          <div class="svc__top"><span class="tag">API REST</span></div>
+          <h3>API de generación</h3>
+          <p>Lee el contenido del CMS, construye las páginas estáticas con Astro y las publica. Corre en Render: si estaba en reposo, puede tardar hasta un minuto en despertar.</p>
+          <div class="svc__foot">
+            <code class="svc__base">jonablog-generator.onrender.com</code>
+            <div class="svc__act"><a class="btn btn--primary btn--sm" href="https://jonablog-generator.onrender.com/docs" target="_blank" rel="noopener">Documentación <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn--outline btn--sm" href="https://jonablog-generator.onrender.com/generator/v1/health" target="_blank" rel="noopener">Health</a></div>
+          </div>
+        </article>
+        <article class="svc__card spot reveal" style="--d:.08s">
+          <div class="svc__top"><span class="tag">Sitio estático</span></div>
+          <h3>JonaBlog</h3>
+          <p>El blog generado por JonyTech: lo que ven los lectores, rápido y sin base de datos.</p>
+          <div class="svc__foot">
+            <code class="svc__base">jonablog-blog.vercel.app</code>
+            <div class="svc__act"><a class="btn btn--primary btn--sm" href="https://jonablog-blog.vercel.app" target="_blank" rel="noopener">Visitar el blog <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+          </div>
+        </article>
+        <article class="svc__card spot reveal" style="--d:.16s">
+          <div class="svc__top"><span class="tag">Portafolio</span></div>
+          <h3>Landing y portafolio</h3>
+          <p>Página de presentación del proyecto y de su autor, publicada en GitHub Pages.</p>
+          <div class="svc__foot">
+            <code class="svc__base">jonnysde.github.io/Landing-JonaBlog</code>
+            <div class="svc__act"><a class="btn btn--primary btn--sm" href="https://jonnysde.github.io/Landing-JonaBlog/" target="_blank" rel="noopener">Ver portafolio <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTADO -->
+  <section class="sec sec--soft">
+    <div class="wrap result">
+      <div class="result__copy reveal">
+        <span class="eyebrow">El resultado</span>
+        <h2>Un blog limpio, pensado para leer</h2>
+        <p>Lo que escribes en el panel se convierte en un sitio claro, con tipografía cómoda y navegación simple. Funciona igual de bien en celular y en computadora.</p>
+        <a class="btn btn--primary" href="https://jonablog-blog.vercel.app" target="_blank" rel="noopener">Leer JonaBlog</a>
+      </div>
+      <div class="result__imgs reveal" style="--d:.1s">
+        <div class="browser browser--lg r1"><div class="browser__bar"><i></i><i></i><i></i><span>jonablog-blog.vercel.app</span></div><img src="img/blog-inicio.webp" alt="Página de inicio del blog JonaBlog" width="1600" height="1000" loading="lazy"></div>
+        <div class="browser browser--lg r2"><div class="browser__bar"><i></i><i></i><i></i><span>jonablog-blog.vercel.app/entrada</span></div><img src="img/blog-articulo.webp" alt="Vista de un artículo del blog" width="1600" height="1000" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="hero__bg" aria-hidden="true"><i class="orb orb--a"></i><i class="orb orb--b"></i><i class="grid"></i></div>
+    <div class="wrap cta__in reveal">
+      <h2>Entra y publica tu primera entrada</h2>
+      <p>La consola está en línea. Explora el panel, revisa las APIs y mira el blog funcionando.</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary" href="https://jonytech-panel.vercel.app" target="_blank" rel="noopener">Abrir la consola</a>
+        <a class="btn btn--ghost" href="https://jonablog-cms-api.vercel.app/docs" target="_blank" rel="noopener">Ver la API del CMS</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div class="brand brand--foot"><span class="brand__logo">&lt;/&gt;</span><span class="brand__txt"><b>JonyTech</b><small>CMS Blog · Proyecto universitario</small></span></div>
+    <nav class="foot__links" aria-label="Enlaces">
+      <a href="https://jonytech-panel.vercel.app" target="_blank" rel="noopener">Consola</a>
+      <a href="https://jonablog-cms-api.vercel.app/docs" target="_blank" rel="noopener">API CMS</a>
+      <a href="https://jonablog-metrics-api.vercel.app/docs" target="_blank" rel="noopener">API Métricas</a>
+      <a href="https://jonablog-generator.onrender.com/docs" target="_blank" rel="noopener">API Generador</a>
+      <a href="https://jonablog-blog.vercel.app" target="_blank" rel="noopener">Blog</a>
+      <a href="https://jonnysde.github.io/Landing-JonaBlog/" target="_blank" rel="noopener">Portafolio</a>
+    </nav>
+    <small>© <span id="year">2026</span> JonyTech. Hecho con panel propio, tres APIs y un blog estático.</small>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
